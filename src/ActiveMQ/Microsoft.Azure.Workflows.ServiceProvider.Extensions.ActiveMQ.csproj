@@ -15,15 +15,15 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <PackageReference Include="StyleCop.Analyzers" Version="1.1.0-beta004">
+    <PackageReference Include="StyleCop.Analyzers" Version="1.3.180">
       <PrivateAssets>all</PrivateAssets>
     </PackageReference>
   </ItemGroup>
 
   <ItemGroup>
     <PackageReference Include="Apache.NMS.AMQP" Version="2.4.0" />
-    <PackageReference Include="Microsoft.Azure.WebJobs" Version="3.0.25" />
-    <PackageReference Include="Microsoft.Azure.Workflows.WebJobs.Extension" Version="1.0.1.*-*" />
+    <PackageReference Include="Microsoft.Azure.WebJobs" Version="3.0.48" />
+    <PackageReference Include="Microsoft.Azure.Workflows.WebJobs.Extension" Version="1.194.47" />
   </ItemGroup>
 
   <ItemGroup>
