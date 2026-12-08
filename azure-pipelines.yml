@@ -5,31 +5,24 @@ pool:
   vmImage: 'windows-latest'
 
 variables:
-  solution: '**/dirs.sln'
-  buildPlatform: 'Any CPU'
   buildConfiguration: 'Release'
 
 steps:
 
-- task: NuGetToolInstaller@1
-
-- task: NuGetCommand@2
+- task: UseDotNet@2
   inputs:
-    restoreSolution: '$(solution)'
+    packageType: 'sdk'
+    version: '8.x'
 
-- task: VSBuild@1
-  inputs:
-    solution: '$(solution)'
-    msbuildArgs: '/p:DeployOnBuild=false /p:WebPublishMethod=Package /p:PackageAsSingleFile=true /p:SkipInvalidConfigurations=true /p:DesktopBuildPackageLocation="$(build.artifactStagingDirectory)\WebApp.zip" /p:DeployIisAppPath="Default Web Site"'
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
+- script: dotnet restore dirs.sln
+  displayName: Restore
 
-- task: VSTest@2
-  inputs:
-    platform: '$(buildPlatform)'
-    configuration: '$(buildConfiguration)'
+- script: dotnet build dirs.sln --configuration $(buildConfiguration) --no-restore
+  displayName: Build
 
-- script: dotnet test dirs.sln --logger trx
+- script: dotnet test dirs.sln --configuration $(buildConfiguration) --no-build --logger trx
+  displayName: Test
+
 - task: PublishTestResults@2
   condition: succeededOrFailed()
   inputs:
