@@ -68,5 +68,19 @@ namespace Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB.Tests
             Assert.Equal(ApiCapability.Triggers, apiCapability[0]);
             this.outputLogger.WriteLine("Connector supports only trigger");
         }
+
+        /// <summary>
+        /// The trigger input schema uses the Cosmos DB container name.
+        /// </summary>
+        [Fact]
+        public void TriggerInputsUseContainerName()
+        {
+            var operation = Assert.Single(new CosmosDBServiceOperationProvider().GetOperations(true));
+            var inputs = operation.Properties.Manifest.Inputs;
+
+            Assert.Contains("containerName", inputs.Properties.Keys);
+            Assert.Contains("containerName", inputs.Required);
+            Assert.DoesNotContain("collectionName", inputs.Properties.Keys);
+        }
     }
 }
