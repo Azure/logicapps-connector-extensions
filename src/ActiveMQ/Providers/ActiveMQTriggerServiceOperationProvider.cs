@@ -327,7 +327,7 @@ namespace Microsoft.Azure.Workflows.ServiceProvider.Extensions.ActiveMQ
         {
             try
             {
-                ServiceOperationsProviderValidation.OperationId(operationId);
+                ServiceOpertionsProviderValidation.OperationId(operationId);
 
                 ActiveMQTriggerParameters activeMQTriggerParameters = new ActiveMQTriggerParameters(connectionParameters, serviceOperationRequest);
 
