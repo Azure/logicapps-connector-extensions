@@ -316,7 +316,7 @@ namespace Microsoft.Azure.Workflows.ServiceProvider.Extensions.ActiveMQ
         }
 
         /// <summary>
-        /// the InvokeOperation will be executed periodical to fetch the new ActiveMQ messages
+        /// the InvokeOperation will be executed periodical to fetch the new ActiveMQ messages.
         /// </summary>
         /// <param name="operationId"></param>
         /// <param name="connectionParameters"></param>
@@ -327,7 +327,7 @@ namespace Microsoft.Azure.Workflows.ServiceProvider.Extensions.ActiveMQ
         {
             try
             {
-                ServiceOpertionsProviderValidation.OperationId(operationId);
+                ServiceOperationsProviderValidation.OperationId(operationId);
 
                 ActiveMQTriggerParameters activeMQTriggerParameters = new ActiveMQTriggerParameters(connectionParameters, serviceOperationRequest);
 

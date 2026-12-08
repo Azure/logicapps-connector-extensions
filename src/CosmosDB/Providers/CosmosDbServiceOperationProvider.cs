@@ -200,11 +200,11 @@ namespace Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB
                             }
                         },
                         {
-                            "collectionName", new SwaggerSchema
+                            "containerName", new SwaggerSchema
                             {
                                 Type = SwaggerSchemaType.String,
-                                Title = "Collection name",
-                                Description = "Collection name",
+                                Title = "Container name",
+                                Description = "Container name",
                             }
                         },
                         {
@@ -220,7 +220,7 @@ namespace Microsoft.Azure.Workflows.ServiceProvider.Extensions.CosmosDB
                     Required = new string[]
                     {
                         "databaseName",
-                        "collectionName",
+                        "containerName",
                     },
                 },
                 Connector = this.GetServiceOperationApi(),

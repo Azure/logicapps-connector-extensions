@@ -22,7 +22,7 @@
         $extensionNameServiceProvider = $extensionName+"ServiceProvider"
 
         $userprofile = [environment]::GetFolderPath('USERPROFILE')
-        $dll =  Join-Path -Path $extensionPath -ChildPath "netcoreapp3.1"
+        $dll =  Join-Path -Path $extensionPath -ChildPath "net8.0"
         $childPath = "Microsoft.Azure.Workflows.ServiceProvider.Extensions." + $extensionName + ".dll"
         $dll =  Join-Path -Path $dll -ChildPath $childPath
 
